@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mariah, open me!</title>
+<meta name="description" content="A very important question from Blake.">
+<meta property="og:title" content="Mariah, open me!">
+<meta property="og:description" content="A very important question from Blake.">
+<meta name="theme-color" content="#2453c7">
+<link rel="preload" href="assets/fonts/gaegu-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/schoolbell-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<!-- Crayon doodles, drawn once and reused -->
+<svg class="defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="grain"/>
+      <feDisplacementMap in="SourceGraphic" in2="grain" scale="2.2" result="rough"/>
+      <feColorMatrix in="grain" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -0.9 1.4" result="speckle"/>
+      <feComposite in="rough" in2="speckle" operator="in"/>
+    </filter>
+    <symbol id="d-star" viewBox="0 0 48 48"><path d="M24 4l5.6 13.4 14.4 1-11 9.4 3.6 14.2L24 34.2 11.4 42l3.6-14.2-11-9.4 14.4-1z" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></symbol>
+    <symbol id="d-heart" viewBox="0 0 48 48"><path d="M24 41C10 31 5 24 6 16.5 7 10 13.5 7 18.5 9.5 21.5 11 23 13.5 24 16c1-2.5 2.6-5 5.6-6.5C34.6 7 41 10 42 16.5 43 24 38 31 24 41z" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-sun" viewBox="0 0 64 64"><circle cx="32" cy="32" r="12" fill="currentColor"/><path d="M32 6v9M32 49v9M6 32h9M49 32h9M13.5 13.5l6.4 6.4M44.1 44.1l6.4 6.4M13.5 50.5l6.4-6.4M44.1 19.9l6.4-6.4" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></symbol>
+    <symbol id="d-cake" viewBox="0 0 120 110">
+      <path d="M14 58h92v40H14z" fill="#ffc928" stroke="#d02a25" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M14 70c10 8 18-6 28 2s18-6 28 2 18-6 28 2l8-4" fill="none" stroke="#d02a25" stroke-width="4" stroke-linecap="round"/>
+      <path d="M8 98h104" stroke="#1d47b8" stroke-width="4" stroke-linecap="round"/>
+      <path d="M36 58V36M60 58V30M84 58V36" stroke="#7a49c9" stroke-width="5" stroke-linecap="round"/>
+      <path d="M36 30c-4-4 0-10 0-12 3 4 5 8 0 12zM60 24c-4-4 0-10 0-12 3 4 5 8 0 12zM84 30c-4-4 0-10 0-12 3 4 5 8 0 12z" fill="#f07c1e"/>
+    </symbol>
+    <symbol id="d-us" viewBox="0 0 140 110">
+      <g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="40" cy="24" r="13"/><path d="M40 37v38M40 75l-14 28M40 75l14 28M40 50l-20 14M40 50l30 6"/>
+        <circle cx="100" cy="24" r="13"/><path d="M87 18c-2 14 2 22 4 26M113 18c2 14-2 22-4 26"/>
+        <path d="M100 37l-12 40h24zM96 77l-6 26M104 77l6 26M100 50l-30 6M100 50l20 14"/>
+      </g>
+    </symbol>
+    <symbol id="d-arrow" viewBox="0 0 80 40"><path d="M4 26c18-14 40-16 64-6M58 10l12 10-14 8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="d-gold" viewBox="0 0 48 48"><path d="M24 3l6.2 13.6 14.8 1.6-11 10 3.2 14.6L24 35.4 10.8 42.8 14 28.2 3 18.2l14.8-1.6z" fill="#ffc928" stroke="#d99a00" stroke-width="2.4" stroke-linejoin="round"/><path d="M17 20l3-1M28 19l3 1" stroke="#fff6c9" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="d-super" viewBox="0 0 64 64"><path d="M32 2l5 6 7-3 2 7 8 1-1 8 6 5-5 6 3 7-7 3-1 8-8-1-4 7-6-4-6 4-4-7-8 1-1-8-7-3 3-7-5-6 6-5-1-8 8-1 2-7 7 3z" fill="#d02a25"/><circle cx="32" cy="32" r="19" fill="#fff"/><text x="32" y="37" text-anchor="middle" font-family="Schoolbell, cursive" font-size="15" fill="#1d47b8">super!</text></symbol>
+    <symbol id="d-smile" viewBox="0 0 48 48"><circle cx="24" cy="24" r="19" fill="currentColor"/><circle cx="17" cy="20" r="2.6" fill="#1b1b1b"/><circle cx="31" cy="20" r="2.6" fill="#1b1b1b"/><path d="M15 29c5 6 13 6 18 0" fill="none" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="trim trim--top" aria-hidden="true"></div>
+
+<main>
+  <!-- First viewport: the folded note -->
+  <section class="intro" aria-label="A folded note">
+    <svg class="board-doodle board-doodle--sun" aria-hidden="true"><use href="#d-sun"/></svg>
+    <svg class="board-doodle board-doodle--star1" aria-hidden="true"><use href="#d-star"/></svg>
+    <svg class="board-doodle board-doodle--star2" aria-hidden="true"><use href="#d-star"/></svg>
+
+    <div class="packet">
+    <a class="folded" href="#note" id="open-note">
+      <span class="folded__flap" aria-hidden="true"></span>
+      <span class="folded__tuck" aria-hidden="true"></span>
+      <span class="folded__to">MARIAH</span>
+      <span class="folded__open">(open me!!)</span>
+      <svg class="folded__heart" aria-hidden="true"><use href="#d-heart"/></svg>
+      <span class="folded__from">from: Blake</span>
+    </a>
+    </div>
+    <a class="intro__btn" href="#note" id="open-note-btn">open it
+      <svg aria-hidden="true"><use href="#d-arrow"/></svg>
+    </a>
+  </section>
+
+  <!-- The unfolded note -->
+  <article class="sheet" id="note" tabindex="-1" aria-label="A note from Blake">
+    <span class="sheet__hole sheet__hole--1" aria-hidden="true"></span>
+    <span class="sheet__hole sheet__hole--2" aria-hidden="true"></span>
+    <span class="sheet__hole sheet__hole--3" aria-hidden="true"></span>
+
+    <section class="panel">
+      <h1 class="w w--red big">Hi Love,</h1>
+      <p class="w">I have a very important question for you.</p>
+      <p class="w w--blue">but first, some backstory.</p>
+      <svg class="margin-doodle margin-doodle--star" aria-hidden="true"><use href="#d-star"/></svg>
+    </section>
+
+    <section class="panel">
+      <div class="snaps snaps--kid">
+        <figure class="snap snap--a">
+          <img src="assets/img/kid-aviators.jpg" width="718" height="528" alt="Little Blake in a cap and huge aviator sunglasses" loading="lazy" decoding="async">
+          <figcaption>this is me. very cool.</figcaption>
+        </figure>
+        <figure class="snap snap--b">
+          <img src="assets/img/kid-vest.jpg" width="540" height="720" alt="Little Blake in a vest and tie" loading="lazy" decoding="async">
+          <figcaption>also me. very fancy.</figcaption>
+        </figure>
+      </div>
+      <p class="w w--green">I was a pretty great&nbsp;kid.</p>
+    </section>
+
+    <section class="panel">
+      <p class="w w--purple">then I grew up <span class="aside">(kind of)</span></p>
+      <div class="snaps snaps--us">
+        <figure class="snap snap--c">
+          <img src="assets/img/us-selfie.jpg" width="1000" height="750" alt="Blake and Mariah smiling in a selfie" loading="lazy" decoding="async">
+        </figure>
+        <figure class="snap snap--d">
+          <img src="assets/img/us-cheek.jpg" width="900" height="1075" alt="Blake and Mariah cheek to cheek" loading="lazy" decoding="async">
+          <figcaption>us :)</figcaption>
+        </figure>
+        <svg class="us-doodle" aria-hidden="true"><use href="#d-us"/></svg>
+      </div>
+      <p class="w">and then I met you, which was the best thing to ever happen to&nbsp;me.</p>
+    </section>
+
+    <section class="panel">
+      <p class="w w--purple">(Let's keep all birthday celebrations off the bathroom&nbsp;floor)</p>
+    </section>
+
+    <section class="panel">
+      <p class="w w--blue">ok so…</p>
+      <h2 class="w w--red big">I'm turning <s>6</s> <s>10</s> 21!!</h2>
+      <p class="w">which means I can finally order the Guinness myself.</p>
+      <svg class="cake" aria-hidden="true"><use href="#d-cake"/></svg>
+
+      <dl class="details">
+        <div class="details__row">
+          <dt>when:</dt>
+          <dd>Saturday, January 2</dd>
+        </div>
+        <div class="details__row">
+          <dt>time:</dt>
+          <dd>7:00 PM</dd>
+        </div>
+        <div class="details__row">
+          <dt>where:</dt>
+          <dd>Bog &amp; Barley Irish Pub
+            <span class="details__addr">6150 Poplar Ave, Suite 124, Memphis</span>
+          </dd>
+        </div>
+      </dl>
+      <a class="directions" href="https://www.google.com/maps/search/?api=1&amp;query=Bog+%26+Barley+Irish+Pub+6150+Poplar+Ave+Memphis+TN+38119" target="_blank" rel="noopener">
+        get directions
+        <svg aria-hidden="true"><use href="#d-arrow"/></svg>
+      </a>
+    </section>
+
+    <section class="panel panel--ask">
+      <p class="w w--blue">so…</p>
+      <h2 class="w w--red big">will you come to my birthday?</h2>
+      <fieldset class="ask">
+        <legend class="visually-hidden">Will you come to my birthday?</legend>
+        <label class="box">
+          <input type="checkbox" name="yes" value="yes">
+          <svg class="box__art" viewBox="0 0 56 56" aria-hidden="true">
+            <path class="box__frame" d="M7 9c14-2 28-3 42-1 1 13 1 26-1 40-14 1-27 1-41-1C6 34 6 21 7 9z"/>
+            <path class="box__check" d="M12 30c5 4 8 9 11 14 6-14 14-26 28-38"/>
+          </svg>
+          <span>yes</span>
+        </label>
+        <label class="box">
+          <input type="checkbox" name="yes" value="also-yes">
+          <svg class="box__art" viewBox="0 0 56 56" aria-hidden="true">
+            <path class="box__frame" d="M8 8c13 1 27 0 41 1 0 13 1 27-1 40-13-1-28 0-41-1 1-14 0-27 1-40z"/>
+            <path class="box__check" d="M12 30c5 4 8 9 11 14 6-14 14-26 28-38"/>
+          </svg>
+          <span>yes</span>
+        </label>
+      </fieldset>
+      <p class="ask__hint w">(check one)</p>
+
+      <p class="visually-hidden" id="yay-status" role="status"></p>
+      <div class="yay" id="yay">
+        <div class="yay__inner">
+          <p class="w w--red big">YAY!!!</p>
+          <p class="w">it's a date. screenshot this and send it to&nbsp;me.</p>
+          <figure class="snap snap--e">
+            <img src="assets/img/us-kiss.jpg" width="800" height="1066" alt="Blake and Mariah kissing" loading="lazy" decoding="async">
+          </figure>
+          <p class="w w--purple sign">love, Blake</p>
+          <p class="w w--blue">P.S. you might have to drive home&nbsp;lol</p>
+        </div>
+      </div>
+      <div class="stickers" aria-hidden="true"></div>
+    </section>
+  </article>
+</main>
+
+<div class="trim trim--bottom" aria-hidden="true"></div>
+
+<script src="script.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,467 @@
+@font-face {
+  font-family: "Gaegu";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/gaegu-400-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Gaegu";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("assets/fonts/gaegu-700-latin.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Schoolbell";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/schoolbell-400-latin.woff2") format("woff2");
+}
+
+:root {
+  --board: #2453c7;
+  --board-deep: #1a3f9e;
+  --trim: #ffc928;
+  --paper: #fdfdfb;
+  --rule: #8fb0ea;
+  --mid: #f2a0a0;
+  --ink: #232327;
+  --red: #d02a25;
+  --blue: #1d47b8;
+  --green: #1f8a43;
+  --purple: #7a49c9;
+  --orange: #f07c1e;
+  --pencil: #6c6c73;
+  --l: 48px;               /* one ruled line of handwriting paper */
+  --sheet-pad: 22px;
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+}
+@media (min-width: 700px) {
+  :root { --l: 60px; --sheet-pad: 56px; }
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scrollbar-color: var(--trim) var(--board-deep); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--ink);
+  font-family: "Gaegu", "Comic Sans MS", cursive;
+  font-weight: 700;
+  -webkit-font-smoothing: antialiased;
+  background-color: var(--board);
+  /* fadeless bulletin-board paper: a faint fibre so it isn't a flat fill */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  overflow-x: hidden;
+}
+::selection { background: var(--trim); color: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: 4px dashed var(--trim); outline-offset: 6px; border-radius: 6px; }
+
+.defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* Scalloped bulletin-board border */
+.trim {
+  height: 30px;
+  background:
+    radial-gradient(circle at 50% 100%, var(--trim) 13px, transparent 14px) 0 0 / 30px 30px repeat-x,
+    linear-gradient(var(--trim), var(--trim)) 0 0 / 100% 14px no-repeat;
+  filter: drop-shadow(0 3px 2px rgba(10, 25, 70, .35));
+}
+.trim--bottom { transform: scaleY(-1); margin-top: 72px; }
+
+/* ---------- First viewport: the folded note ---------- */
+.intro {
+  position: relative;
+  min-height: calc(100svh - 30px);
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 28px;
+  padding: 24px 20px 48px;
+}
+.folded {
+  position: relative;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: min(74vw, 330px);
+  aspect-ratio: 4 / 3;
+  padding: 18px 22px;
+  text-decoration: none;
+  color: var(--red);
+  transform: rotate(-6deg);
+  background-color: var(--paper);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='60' viewBox='0 0 14 60' preserveAspectRatio='none'%3E%3Crect y='8' width='14' height='2' fill='%238fb0ea'/%3E%3Crect y='27' width='8' height='1.5' fill='%23f2a0a0'/%3E%3Crect y='44' width='14' height='2' fill='%238fb0ea'/%3E%3C/svg%3E");
+  background-size: 14px 36px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 18px 34px -8px rgba(8, 22, 66, .55);
+  border-radius: 3px;
+  transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out);
+}
+/* the folded packet: a flap folded down over the top, a corner tucked in */
+.folded > * { position: relative; z-index: 1; }
+.folded__flap {
+  position: absolute !important;
+  z-index: 0 !important;
+  left: 0; right: 0; top: 0;
+  height: 24%;
+  background: linear-gradient(to bottom, #eef1f6, #f8f9fb 70%, #e6e9ef);
+  box-shadow: 0 3px 4px -1px rgba(20, 30, 60, .22);
+}
+.folded__flap::after { /* the flap's printed lines, seen from the back */
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 13px, rgba(143,176,234,.35) 13px 14px);
+}
+.folded__tuck {
+  position: absolute !important;
+  right: 0; bottom: 0;
+  width: 30%; aspect-ratio: 1;
+  background: linear-gradient(135deg, #e3e7ee 0%, #fbfbfd 60%);
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(-2px -2px 2px rgba(20,30,60,.18));
+}
+/* paper thickness: the folded layers peeking out under the packet */
+.packet { position: relative; }
+.packet::before {
+  content: ""; position: absolute; inset: 0;
+  z-index: 0;
+  background: #f1f2f5;
+  border-radius: 3px;
+  transform: translate(5px, 7px) rotate(-3.6deg);
+  box-shadow: 0 8px 16px -6px rgba(8, 22, 66, .5);
+}
+.folded { outline-offset: 10px; }
+.folded:hover { transform: rotate(-3deg) translateY(-4px); }
+.folded:active { transform: rotate(-3deg) scale(.97); }
+.folded__to {
+  font-family: "Schoolbell", cursive;
+  font-size: clamp(46px, 14vw, 66px);
+  line-height: 1;
+  letter-spacing: .02em;
+  filter: url(#crayon);
+}
+.folded__open {
+  font-size: clamp(24px, 7vw, 30px);
+  color: var(--blue);
+  margin-top: 4px;
+  filter: url(#crayon);
+}
+.folded__heart {
+  position: absolute;
+  left: 14px; top: 10px;
+  width: 38px; height: 38px;
+  color: var(--red);
+  transform: rotate(-14deg);
+}
+.folded__from {
+  position: absolute;
+  left: 18px; bottom: 10px;
+  font-size: 20px;
+  color: var(--pencil);
+  font-weight: 400;
+}
+.folded.is-opening {
+  transform: rotate(0deg) scale(1.12) rotateX(70deg);
+  box-shadow: 0 2px 0 rgba(0,0,0,.06), 0 4px 10px rgba(8,22,66,.3);
+  transition-duration: .55s;
+}
+.intro__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 24px;
+  color: #fff;
+  font-size: 28px;
+  text-decoration: none;
+  border: 3px solid var(--trim);
+  border-radius: 46% 54% 50% 50% / 60% 48% 52% 40%;
+  transform: rotate(-2deg);
+  transition: transform .3s var(--ease-out), background-color .3s var(--ease-out);
+}
+.intro__btn svg { width: 40px; height: 22px; color: var(--trim); transform: rotate(90deg); }
+.intro__btn:hover { transform: rotate(0deg) scale(1.05); background-color: rgba(255, 201, 40, .14); }
+
+.board-doodle { position: absolute; pointer-events: none; }
+.board-doodle--sun { width: 84px; height: 84px; color: var(--trim); top: 6%; right: 7%; transform: rotate(12deg); }
+.board-doodle--star1 { width: 38px; height: 38px; color: #ff8fb1; left: 9%; top: 16%; transform: rotate(-12deg); }
+.board-doodle--star2 { width: 28px; height: 28px; color: #9ff0b8; left: 16%; bottom: 14%; transform: rotate(20deg); }
+
+/* ---------- The sheet of handwriting paper ---------- */
+.sheet {
+  position: relative;
+  width: min(100% - 24px, 640px);
+  margin: 0 auto;
+  padding: 0 var(--sheet-pad) var(--l) calc(var(--sheet-pad) + 26px);
+  background-color: var(--paper);
+  border-radius: 4px;
+  box-shadow: 0 2px 0 rgba(0,0,0,.05), 0 30px 60px -20px rgba(8, 22, 66, .6);
+  outline: none;
+}
+.sheet__hole {
+  position: absolute;
+  left: 12px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--board);
+  box-shadow: inset 1px 2px 2px rgba(0,0,0,.35);
+}
+.sheet__hole--1 { top: 9%; }
+.sheet__hole--2 { top: 50%; }
+.sheet__hole--3 { bottom: 9%; }
+
+.panel {
+  position: relative;
+  padding-top: var(--l);
+  padding-bottom: var(--l);
+  /* blue rules with the dashed red midline, one handwriting line per --l */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='60' viewBox='0 0 14 60' preserveAspectRatio='none'%3E%3Crect y='8' width='14' height='2' fill='%238fb0ea'/%3E%3Crect y='27' width='8' height='1.5' fill='%23f2a0a0'/%3E%3Crect y='44' width='14' height='2' fill='%238fb0ea'/%3E%3C/svg%3E");
+  background-size: 14px var(--l);
+  background-position: 0 0;
+  margin-inline: calc(-1 * var(--sheet-pad)) calc(-1 * var(--sheet-pad));
+  margin-left: calc(-1 * (var(--sheet-pad) + 26px));
+  padding-left: calc(var(--sheet-pad) + 26px);
+  padding-right: var(--sheet-pad);
+  transform-origin: 50% 0;
+}
+/* the fold crease between panels */
+.panel + .panel::before {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; top: -1px;
+  height: 10px;
+  background: linear-gradient(to bottom, rgba(20, 30, 60, .13), rgba(255,255,255,0) 70%);
+  pointer-events: none;
+}
+
+/* the handwriting itself: every line sits on a rule */
+.w {
+  margin: 0;
+  font-size: calc(var(--l) * .62);
+  line-height: var(--l);
+  padding-top: calc(var(--l) * .06);
+  margin-bottom: calc(var(--l) * -.06);
+  text-wrap: pretty;
+}
+.big {
+  font-family: "Schoolbell", cursive;
+  font-weight: 400;
+  font-size: calc(var(--l) * 1.02);
+  line-height: calc(var(--l) * 2);
+  padding-top: calc(var(--l) * .46);
+  margin-bottom: calc(var(--l) * -.46);
+  letter-spacing: .01em;
+  text-wrap: balance;
+  filter: url(#crayon);
+}
+.w--red { color: var(--red); }
+.w--blue { color: var(--blue); }
+.w--green { color: var(--green); }
+.w--purple { color: var(--purple); }
+.aside { white-space: nowrap; font-weight: 400; color: var(--pencil); font-size: .82em; }
+s { text-decoration-color: var(--ink); text-decoration-thickness: .12em; color: var(--pencil); }
+
+.placeholder {
+  font-family: "Gaegu", cursive;
+  font-weight: 400;
+  color: var(--pencil);
+}
+
+.margin-doodle { position: absolute; pointer-events: none; }
+.margin-doodle--star { width: 44px; height: 44px; color: var(--trim); right: var(--sheet-pad); top: calc(var(--l) * .5); transform: rotate(14deg); }
+
+/* ---------- Taped snapshots ---------- */
+.snaps {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: 4%;
+  margin-block: calc(var(--l) * .5);
+  height: calc(var(--l) * 6);
+}
+.snaps--us { height: calc(var(--l) * 6); }
+.us-doodle { position: absolute; left: 6%; bottom: calc(var(--l) * .2); width: calc(var(--l) * 2.2); height: calc(var(--l) * 1.75); color: var(--blue); }
+.snap {
+  position: relative;
+  margin: 0;
+  background: #fff;
+  padding: 8px 8px 0;
+  box-shadow: 0 1px 1px rgba(0,0,0,.12), 0 10px 18px -6px rgba(20, 30, 70, .4);
+  align-self: flex-start;
+}
+.snap img { display: block; width: 100%; height: auto; }
+.snap figcaption {
+  font-size: calc(var(--l) * .44);
+  line-height: 1.2;
+  padding: 6px 2px 8px;
+  text-align: center;
+  color: var(--blue);
+}
+.snap:not(:has(figcaption)) { padding-bottom: 8px; }
+/* tape */
+.snap::before {
+  content: "";
+  position: absolute;
+  top: -12px; left: 50%;
+  width: 74px; height: 24px;
+  margin-left: -37px;
+  background: rgba(255, 236, 160, .78);
+  box-shadow: 0 1px 2px rgba(0,0,0,.1);
+  transform: rotate(-4deg);
+}
+.snap--a { width: 52%; transform: rotate(-5deg); }
+.snap--b { width: 38%; transform: rotate(6deg); margin-top: calc(var(--l) * .5); }
+.snap--c { width: 60%; transform: rotate(-3deg); }
+.snap--d { width: 40%; transform: rotate(5deg); margin-top: calc(var(--l) * 1.3); margin-left: -8%; }
+.snap--b::before { transform: rotate(5deg); }
+.snap--d::before { transform: rotate(8deg); }
+
+/* ---------- Details ---------- */
+.cake {
+  position: absolute;
+  right: var(--sheet-pad);
+  top: calc(var(--l) * .2);
+  width: calc(var(--l) * 1.7);
+  height: calc(var(--l) * 1.6);
+  transform: rotate(8deg);
+}
+.details { margin: var(--l) 0 0; }
+.details__row {
+  display: grid;
+  grid-template-columns: calc(var(--l) * 2.1) 1fr;
+  align-items: start;
+}
+.details dt, .details dd {
+  margin: 0;
+  line-height: var(--l);
+  padding-top: calc(var(--l) * .06);
+  margin-bottom: calc(var(--l) * -.06);
+}
+.details dt {
+  font-size: calc(var(--l) * .62);
+  color: var(--red);
+}
+.details dd {
+  font-size: calc(var(--l) * .66);
+  color: var(--ink);
+}
+.details__addr {
+  display: block;
+  font-size: calc(var(--l) * .5);
+  font-weight: 400;
+  color: var(--blue);
+}
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--l);
+  padding: 0 18px;
+  min-height: calc(var(--l) * .9);
+  font-size: calc(var(--l) * .56);
+  color: var(--red);
+  text-decoration: none;
+  border: 3px solid var(--red);
+  border-radius: 46% 54% 50% 50% / 60% 48% 52% 40%;
+  transform: rotate(-2deg);
+  transition: transform .3s var(--ease-out), background-color .3s var(--ease-out);
+}
+.directions svg { width: 40px; height: 22px; }
+.directions:hover { transform: rotate(0deg) scale(1.04); background-color: #fff1ef; }
+
+/* ---------- The ask ---------- */
+.ask {
+  display: flex;
+  gap: calc(var(--l) * .9);
+  margin: var(--l) 0 0;
+  padding: 0;
+  border: 0;
+}
+.box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: calc(var(--l) * .82);
+  line-height: var(--l);
+  color: var(--blue);
+  height: var(--l);
+}
+.box input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.box__art { width: calc(var(--l) * .9); height: calc(var(--l) * .9); overflow: visible; }
+.box__frame { fill: #fff; stroke: var(--ink); stroke-width: 3.2; stroke-linejoin: round; }
+.box__check {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 70;
+  stroke-dashoffset: 70;
+  transition: stroke-dashoffset .45s var(--ease-out);
+  filter: url(#crayon);
+}
+.box input:checked + .box__art .box__check { stroke-dashoffset: 0; }
+.box input:focus-visible + .box__art { outline: 4px dashed var(--orange); outline-offset: 4px; border-radius: 8px; }
+.box:hover .box__frame { fill: #fff8d6; }
+.ask__hint { color: var(--pencil); font-weight: 400; font-size: calc(var(--l) * .46); }
+
+.yay {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows .8s var(--ease-out);
+}
+.yay__inner { overflow: hidden; min-height: 0; }
+.is-yes .yay { grid-template-rows: 1fr; }
+.is-yes .ask__hint { visibility: hidden; }
+html:not(.js) .yay { grid-template-rows: 1fr; }
+.yay .big { margin-top: var(--l); }
+.snap--e { width: min(70%, 300px); height: calc(var(--l) * 7); margin: calc(var(--l) * .5) auto; padding-bottom: 8px; transform: rotate(-3deg); }
+.snap--e img { height: 100%; object-fit: cover; }
+.sign { text-align: right; font-size: calc(var(--l) * .8); }
+
+.stickers { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+.sticker {
+  position: absolute;
+  width: 40px; height: 40px;
+  animation: pop 1.3s var(--ease-out) forwards;
+}
+@keyframes pop {
+  0%   { transform: translate(0, 0) scale(.2) rotate(0deg); opacity: 0; }
+  12%  { opacity: 1; }
+  70%  { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(1) rotate(var(--rot)); opacity: 0; }
+}
+
+/* ---------- Unfold: the one authored motion ---------- */
+.js .sheet { perspective: 1400px; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .panel {
+    transition: transform 1s var(--ease-out), opacity .6s var(--ease-out), filter 1s var(--ease-out);
+  }
+  .js .panel:not(.is-open) {
+    transform: rotateX(-78deg);
+    opacity: 0;
+    filter: brightness(.82);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sticker { animation-duration: .01s; }
+  .box__check, .yay { transition: none; }
+}
+
